@@ -10,6 +10,16 @@ body.production-line-page {
 	--line-accent-hover: #1da99f;
 	--line-accent-outline: #70ded3;
 	--line-grid: rgba(137, 165, 171, 0.055);
+	--menu-bg: var(--line-surface);
+	--menu-backdrop: rgba(5, 10, 12, 0.9);
+	--menu-panel-border: rgba(67, 197, 184, 0.42);
+	--menu-text: var(--line-text);
+	--menu-muted-text: var(--line-muted);
+	--menu-accent: var(--line-accent);
+	--menu-accent-bright: var(--line-accent-bright);
+	--menu-accent-hover: rgba(20, 143, 136, 0.16);
+	--menu-divider: rgba(137, 165, 171, 0.18);
+	--menu-submenu-bg: rgba(8, 15, 17, 0.72);
 	background: var(--line-bg);
 	color: var(--line-text);
 	font-family: Inter, "Segoe UI", Arial, sans-serif;
@@ -17,6 +27,66 @@ body.production-line-page {
 
 body.production-line-page #page-wrapper {
 	background: var(--line-bg);
+}
+
+body.production-line-page #header {
+	background: rgba(12, 17, 20, 0.97);
+	border-bottom: 1px solid var(--line-border);
+}
+
+body.production-line-page #header h1 a {
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-weight: 700;
+	letter-spacing: 0.13em;
+}
+
+body.production-line-page #header nav {
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.production-line-page #header nav .overview-primary-links a {
+	color: var(--line-text);
+}
+
+body.production-line-page #header nav .overview-primary-links a:hover,
+body.production-line-page #header nav .overview-primary-links a:focus-visible,
+body.production-line-page #header nav .overview-primary-links a:active,
+body.production-line-page #header nav .overview-primary-links a[aria-current="page"] {
+	color: var(--line-accent-bright) !important;
+}
+
+body.production-line-page #header nav .overview-menu-toggle:hover,
+body.production-line-page #header nav .overview-menu-toggle:focus-visible,
+body.production-line-page #header nav .overview-menu-toggle:active {
+	background: var(--menu-accent-hover);
+	border-color: var(--menu-accent-bright);
+	color: var(--line-text);
+}
+
+body.production-line-page #header nav .overview-menu-toggle:focus-visible {
+	outline: 2px solid var(--menu-accent-bright);
+	outline-offset: 3px;
+}
+
+body.production-line-page #menu {
+	background: var(--menu-backdrop);
+}
+
+body.production-line-page #menu .inner {
+	background: var(--menu-bg);
+	border-left-color: var(--menu-panel-border);
+}
+
+body.production-line-page #menu .links li > a:hover,
+body.production-line-page #menu .links li > a:focus-visible,
+body.production-line-page #menu .links li > a[aria-current="page"] {
+	background: var(--menu-accent-hover);
+	color: var(--menu-text);
+}
+
+body.production-line-page #menu .product-category-option.is-selected {
+	box-shadow: 0 0 1.1em rgba(67, 197, 184, 0.24);
 }
 
 body.production-line-page .production-hero {
@@ -652,9 +722,15 @@ body.production-line-page .repository-link:focus-visible {
 	color: var(--line-accent-bright);
 }
 
-body.production-line-page .production-footer {
-	background: #090e10;
+body.production-line-page #footer.production-footer {
+	background:
+		linear-gradient(var(--line-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--line-grid) 1px, transparent 1px),
+		radial-gradient(ellipse at 82% 10%, rgba(20, 143, 136, 0.12), transparent 34%),
+		linear-gradient(135deg, #090e10 0%, #111a1d 100%);
+	background-size: 48px 48px, 48px 48px, auto, auto;
 	border-top: 1px solid var(--line-border);
+	margin: 0;
 	padding: 3.5em 0 2em;
 }
 
@@ -664,31 +740,35 @@ body.production-line-page .production-footer > .inner {
 	grid-template-columns: minmax(0, 1.6fr) minmax(12em, 0.7fr);
 }
 
-body.production-line-page .production-footer h2 {
+body.production-line-page #footer.production-footer h2,
+body.production-line-page #footer.production-footer h3 {
 	color: var(--line-text);
 	font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.production-line-page .production-footer h2 {
 	font-size: 1.05em;
 	letter-spacing: 0.12em;
 	margin: 0 0 0.8em;
 }
 
 body.production-line-page .production-footer h3 {
-	color: var(--line-text);
-	font-family: Inter, "Segoe UI", Arial, sans-serif;
 	font-size: 0.77em;
 	letter-spacing: 0.12em;
 	margin: 0 0 0.8em;
 }
 
-body.production-line-page .production-footer p,
-body.production-line-page .production-footer a {
+body.production-line-page #footer.production-footer p,
+body.production-line-page #footer.production-footer a {
 	color: var(--line-muted);
 	font-size: 0.82em;
 	line-height: 1.8;
 }
 
-body.production-line-page .production-footer .section-kicker {
+body.production-line-page #footer.production-footer .section-kicker {
 	font-size: 0.65em;
+	color: var(--line-accent-bright);
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
 }
 
 body.production-line-page .production-footer ul {
@@ -702,8 +782,8 @@ body.production-line-page .production-footer li {
 	padding: 0;
 }
 
-body.production-line-page .production-footer a:hover,
-body.production-line-page .production-footer a:focus-visible {
+body.production-line-page #footer.production-footer a:hover,
+body.production-line-page #footer.production-footer a:focus-visible {
 	color: var(--line-accent-bright);
 }
 
