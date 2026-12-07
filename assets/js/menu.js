@@ -10,10 +10,12 @@
 		return;
 
 	var isHomePage = document.body.classList.contains('homepage');
+	var isProductionLinePage = document.body.classList.contains('production-line-page');
 	var productCatalog = [
 		{
 			id: 'games',
 			label: 'GAMES',
+			href: isHomePage ? '#banner' : 'index.html#banner',
 			products: [
 				{
 					id: 'goblin-slayer',
@@ -26,11 +28,29 @@
 					]
 				}
 			]
+		},
+		{
+			id: 'production-line',
+			label: 'PRODUCTION LINE',
+			href: 'production-line.html#production-line-top',
+			products: [
+				{
+					id: 'smart-desk-lamp',
+					label: 'SMART DESK LAMP',
+					versions: [
+						{ label: 'MAIN', href: 'production-line.html#branch-main' },
+						{ label: 'MES', href: 'production-line.html#branch-mes' },
+						{ label: 'E10', href: 'production-line.html#branch-e10' },
+						{ label: 'CMMS', href: 'production-line.html#branch-cmms' }
+					]
+				}
+			]
 		}
 	];
 
-	var selectedCategory = 0;
+	var selectedCategory = isProductionLinePage ? 1 : 0;
 	var selectedProduct = null;
+	var isNavigating = false;
 	var categoryTrack = selector.querySelector('.product-category-track');
 	var previousButton = selector.querySelector('.product-category-prev');
 	var nextButton = selector.querySelector('.product-category-next');
@@ -57,9 +77,8 @@
 		button.textContent = category.label;
 		categoryTrack.appendChild(button);
 
-		var hasMultiple = productCatalog.length > 1;
-		previousButton.disabled = !hasMultiple;
-		nextButton.disabled = !hasMultiple;
+		previousButton.disabled = selectedCategory === 0;
+		nextButton.disabled = selectedCategory === productCatalog.length - 1;
 
 		if (selectedProduct === null && category.products.length)
 			selectedProduct = category.products[0].id;
@@ -121,16 +140,19 @@
 	}
 
 	function moveCategory(direction) {
-		if (productCatalog.length < 2)
+		var nextCategory = selectedCategory + direction;
+		if (isNavigating || nextCategory < 0 || nextCategory >= productCatalog.length)
 			return;
 
-		selectedCategory = (selectedCategory + direction + productCatalog.length) % productCatalog.length;
+		isNavigating = true;
+		selectedCategory = nextCategory;
 		selectedProduct = null;
 		categoryTrack.classList.add('is-sliding');
+		renderCategory();
 		window.setTimeout(function () {
 			categoryTrack.classList.remove('is-sliding');
+			window.location.href = productCatalog[nextCategory].href;
 		}, 260);
-		renderCategory();
 	}
 
 	previousButton.addEventListener('click', function () {

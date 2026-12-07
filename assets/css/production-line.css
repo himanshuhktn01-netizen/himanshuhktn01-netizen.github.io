@@ -1,0 +1,857 @@
+body.production-line-page {
+	--line-bg: #0c1114;
+	--line-surface: #141c20;
+	--line-surface-raised: #1a2529;
+	--line-border: rgba(86, 155, 158, 0.3);
+	--line-text: #e7edef;
+	--line-muted: #aab8bd;
+	--line-accent: #148f88;
+	--line-accent-bright: #43c5b8;
+	--line-accent-hover: #1da99f;
+	--line-accent-outline: #70ded3;
+	--line-grid: rgba(137, 165, 171, 0.055);
+	background: var(--line-bg);
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.production-line-page #page-wrapper {
+	background: var(--line-bg);
+}
+
+body.production-line-page .production-hero {
+	border-bottom: 1px solid var(--line-border);
+	display: flex;
+	min-height: 34em;
+	padding: 9em 0 5.5em;
+}
+
+body.production-line-page #wrapper > header.production-hero {
+	background-color: var(--line-bg);
+	background-image:
+		linear-gradient(var(--line-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--line-grid) 1px, transparent 1px),
+		radial-gradient(ellipse at 82% 18%, rgba(20, 143, 136, 0.13), transparent 34%),
+		linear-gradient(115deg, #0a0e10, #141b1e);
+	background-position: 0 0, 0 0, center, center;
+	background-size: 42px 42px, 42px 42px, auto, auto;
+	margin-bottom: 0;
+	padding: 9em 0 5.5em;
+}
+
+body.production-line-page .production-hero .inner,
+body.production-line-page .production-section > .inner,
+body.production-line-page .production-footer > .inner {
+	margin: 0 auto;
+	max-width: 72em;
+	width: calc(100% - 5em);
+}
+
+body.production-line-page .production-hero .inner {
+	align-self: center;
+}
+
+body.production-line-page .production-kicker,
+body.production-line-page .section-kicker {
+	color: var(--line-accent-bright);
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.73em;
+	font-weight: 800;
+	letter-spacing: 0.19em;
+	margin: 0 0 1em;
+}
+
+body.production-line-page .production-kicker span {
+	color: var(--line-muted);
+	margin: 0 0.45em;
+}
+
+body.production-line-page .production-hero h2 {
+	color: var(--line-text);
+	font-size: clamp(2.4em, 6vw, 4.65em);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-weight: 800;
+	letter-spacing: 0.055em;
+	line-height: 1.08;
+	margin: 0;
+	max-width: 13em;
+}
+
+body.production-line-page .production-hero-copy {
+	color: var(--line-muted);
+	font-size: 1.08em;
+	line-height: 1.85;
+	margin: 1.4em 0 0;
+	max-width: 43em;
+}
+
+body.production-line-page .production-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7em;
+	margin: 1.5em 0 0;
+}
+
+body.production-line-page .production-hero-actions li {
+	padding: 0;
+}
+
+body.production-line-page .production-hero-actions .button {
+	margin: 0;
+}
+
+body.production-line-page .production-hero-actions .button.primary {
+	background: var(--line-accent);
+	border-color: var(--line-accent-bright);
+	border-radius: 2px;
+	box-shadow: none;
+	color: #fff !important;
+}
+
+body.production-line-page .production-hero-actions .button.primary:hover,
+body.production-line-page .production-hero-actions .button.primary:focus-visible {
+	background: var(--line-accent-hover);
+	border-color: var(--line-accent-outline);
+}
+
+body.production-line-page .production-github-link,
+body.production-line-page .source-download {
+	align-items: center;
+	background: rgba(20, 143, 136, 0.12);
+	border: 1px solid rgba(67, 197, 184, 0.48);
+	border-radius: 2px;
+	box-shadow: none;
+	color: #fff !important;
+	display: inline-flex;
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.72em;
+	font-weight: 700;
+	justify-content: center;
+	letter-spacing: 0.12em;
+	line-height: 1.5;
+	min-height: 3.4em;
+	padding: 0.8em 1.1em;
+	text-decoration: none;
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+body.production-line-page .production-github-link:hover,
+body.production-line-page .source-download:hover,
+body.production-line-page .production-github-link:focus-visible,
+body.production-line-page .source-download:focus-visible {
+	background: rgba(20, 143, 136, 0.3);
+	border-color: var(--line-accent-bright);
+	color: #fff !important;
+	transform: translateY(-2px);
+}
+
+body.production-line-page .production-github-link:focus-visible,
+body.production-line-page .source-download:focus-visible,
+body.production-line-page .production-hero-actions .button.primary:focus-visible,
+body.production-line-page .production-gallery-item a:focus-visible,
+body.production-line-page .repository-link:focus-visible {
+	outline: 2px solid var(--line-accent-bright);
+	outline-offset: 3px;
+}
+
+body.production-line-page .production-hero-note {
+	align-items: center;
+	color: var(--line-muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.68em;
+	font-weight: 700;
+	gap: 0.8em;
+	letter-spacing: 0.15em;
+	margin: 2.4em 0 0;
+}
+
+body.production-line-page .status-indicator {
+	background: var(--line-accent-bright);
+	border-radius: 50%;
+	box-shadow: 0 0 0.9em rgba(67, 197, 184, 0.48);
+	height: 0.55em;
+	width: 0.55em;
+}
+
+body.production-line-page .production-section {
+	border-bottom: 1px solid rgba(86, 155, 158, 0.18);
+	padding: 5.5em 0;
+}
+
+body.production-line-page .production-about,
+body.production-line-page .production-process,
+body.production-line-page .production-gallery,
+body.production-line-page .production-source {
+	background-color: #101619;
+	background-image:
+		linear-gradient(var(--line-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--line-grid) 1px, transparent 1px);
+	background-size: 48px 48px;
+}
+
+body.production-line-page .production-features,
+body.production-line-page .production-architecture,
+body.production-line-page .production-technology {
+	background:
+		radial-gradient(ellipse at 90% 0%, rgba(20, 143, 136, 0.08), transparent 35%),
+		#141c20;
+}
+
+body.production-line-page .production-section-header {
+	margin: 0 auto 2.3em;
+	max-width: 54em;
+	text-align: center;
+}
+
+body.production-line-page .production-section-header .section-kicker {
+	margin-bottom: 0.75em;
+}
+
+body.production-line-page .production-section-header h2.major {
+	border-bottom-color: var(--line-accent);
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-size: 1.8em;
+	letter-spacing: 0.1em;
+	margin: 0 auto 0.8em;
+	padding-bottom: 0.6em;
+}
+
+body.production-line-page .production-section-header p:not(.section-kicker) {
+	color: var(--line-muted);
+	line-height: 1.8;
+	margin: 0 auto;
+	max-width: 47em;
+}
+
+body.production-line-page .production-about-grid {
+	align-items: center;
+	display: grid;
+	gap: 2.5em;
+	grid-template-columns: minmax(0, 1.5fr) minmax(15em, 0.8fr);
+}
+
+body.production-line-page .production-copy p {
+	color: var(--line-muted);
+	line-height: 1.9;
+	margin: 0 0 1.1em;
+}
+
+body.production-line-page .production-copy p:last-child {
+	margin-bottom: 0;
+}
+
+body.production-line-page .production-fact-panel {
+	background: linear-gradient(145deg, rgba(28, 39, 43, 0.96), rgba(15, 22, 25, 0.98));
+	border: 1px solid var(--line-border);
+	border-left: 3px solid var(--line-accent);
+	display: grid;
+	gap: 1em;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	padding: 1.5em 1.1em;
+}
+
+body.production-line-page .production-fact-panel > div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45em;
+}
+
+body.production-line-page .fact-value {
+	color: var(--line-accent-bright);
+	font-size: 2em;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+}
+
+body.production-line-page .fact-label {
+	color: var(--line-muted);
+	font-size: 0.58em;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.5;
+}
+
+body.production-line-page .production-feature-grid,
+body.production-line-page .technology-grid {
+	display: grid;
+	gap: 1em;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.production-line-page .production-feature-card,
+body.production-line-page .technology-card,
+body.production-line-page .station-card,
+body.production-line-page .architecture-card,
+body.production-line-page .source-branch-card {
+	background: linear-gradient(145deg, rgba(27, 38, 42, 0.96), rgba(15, 22, 25, 0.98));
+	border: 1px solid rgba(100, 133, 139, 0.26);
+}
+
+body.production-line-page .production-feature-card {
+	min-height: 12em;
+	overflow: hidden;
+	padding: 1.6em;
+	position: relative;
+	transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+body.production-line-page .production-feature-card::before {
+	background: var(--line-accent);
+	content: "";
+	height: 2px;
+	left: 1.6em;
+	position: absolute;
+	top: 0;
+	width: 2.6em;
+}
+
+body.production-line-page .production-feature-card:hover {
+	border-color: rgba(67, 197, 184, 0.62);
+	transform: translateY(-3px);
+}
+
+body.production-line-page .feature-index,
+body.production-line-page .technology-index {
+	color: var(--line-accent-bright);
+	display: block;
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.65em;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	margin-bottom: 1.4em;
+}
+
+body.production-line-page .production-feature-card h3,
+body.production-line-page .technology-card h3,
+body.production-line-page .station-card h4,
+body.production-line-page .source-branch-card h3 {
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-size: 0.92em;
+	letter-spacing: 0.1em;
+	line-height: 1.55;
+	margin: 0 0 0.75em;
+}
+
+body.production-line-page .production-feature-card p,
+body.production-line-page .technology-card p,
+body.production-line-page .station-card p,
+body.production-line-page .architecture-card > p:last-child,
+body.production-line-page .source-branch-card > p {
+	color: var(--line-muted);
+	font-size: 0.9em;
+	line-height: 1.8;
+	margin: 0;
+}
+
+body.production-line-page .station-group {
+	margin: 2.5em 0 0;
+}
+
+body.production-line-page .station-group-heading {
+	align-items: center;
+	display: flex;
+	gap: 1em;
+	margin-bottom: 1em;
+}
+
+body.production-line-page .station-group-marker {
+	align-items: center;
+	border: 1px solid var(--line-accent);
+	color: var(--line-accent-bright);
+	display: inline-flex;
+	font-size: 0.75em;
+	font-weight: 800;
+	height: 2.6em;
+	justify-content: center;
+	width: 2.6em;
+}
+
+body.production-line-page .station-group-heading h3 {
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-size: 0.85em;
+	letter-spacing: 0.12em;
+	margin: 0;
+}
+
+body.production-line-page .station-group-heading p {
+	color: var(--line-muted);
+	font-size: 0.78em;
+	margin: 0.35em 0 0;
+}
+
+body.production-line-page .station-grid {
+	display: grid;
+	gap: 0.8em;
+}
+
+body.production-line-page .station-grid-components {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body.production-line-page .station-grid-final {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.production-line-page .station-card {
+	border-top: 2px solid rgba(67, 197, 184, 0.5);
+	min-height: 10em;
+	padding: 1.25em;
+}
+
+body.production-line-page .station-card > span {
+	color: var(--line-accent-bright);
+	display: block;
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.7em;
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	margin-bottom: 1em;
+}
+
+body.production-line-page .station-card h4 {
+	font-size: 0.76em;
+	margin-bottom: 0.65em;
+}
+
+body.production-line-page .station-card p {
+	font-size: 0.8em;
+}
+
+body.production-line-page .approved-bin-flow {
+	align-items: center;
+	display: grid;
+	gap: 1em;
+	grid-template-columns: minmax(1em, 1fr) minmax(16em, auto) minmax(1em, 1fr);
+	margin: 2em 0 0;
+	text-align: center;
+}
+
+body.production-line-page .flow-rule {
+	background: linear-gradient(90deg, transparent, var(--line-accent));
+	height: 1px;
+}
+
+body.production-line-page .flow-rule:last-child {
+	background: linear-gradient(90deg, var(--line-accent), transparent);
+}
+
+body.production-line-page .approved-bin-flow p {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	margin: 0;
+}
+
+body.production-line-page .approved-bin-flow strong {
+	color: var(--line-text);
+	font-size: 0.7em;
+	letter-spacing: 0.12em;
+}
+
+body.production-line-page .approved-bin-flow p span {
+	color: var(--line-muted);
+	font-size: 0.75em;
+}
+
+body.production-line-page .architecture-grid {
+	display: grid;
+	gap: 1em;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.production-line-page .architecture-card {
+	border-left: 2px solid var(--line-accent);
+	padding: 1.5em;
+}
+
+body.production-line-page .architecture-label {
+	align-items: center;
+	color: var(--line-accent-bright);
+	display: flex;
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.83em;
+	font-weight: 800;
+	justify-content: space-between;
+	letter-spacing: 0.14em;
+	margin: 0 0 1.1em;
+}
+
+body.production-line-page .architecture-label span {
+	color: var(--line-muted);
+	font-size: 0.72em;
+}
+
+body.production-line-page .architecture-flow {
+	align-items: center;
+	background: rgba(7, 12, 14, 0.36);
+	border: 1px solid rgba(137, 165, 171, 0.14);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45em;
+	justify-content: center;
+	margin-bottom: 1em;
+	padding: 0.9em;
+}
+
+body.production-line-page .architecture-flow span {
+	background: rgba(67, 197, 184, 0.035);
+	border: 1px solid rgba(100, 146, 151, 0.32);
+	color: var(--line-text);
+	font-size: 0.68em;
+	line-height: 1.5;
+	padding: 0.6em 0.7em;
+	text-align: center;
+}
+
+body.production-line-page .architecture-flow b {
+	color: var(--line-accent-bright);
+	font-size: 0.85em;
+}
+
+body.production-line-page .architecture-card > p:last-child {
+	font-size: 0.82em;
+}
+
+body.production-line-page .architecture-note {
+	border-left: 2px solid var(--line-accent);
+	color: var(--line-muted);
+	font-size: 0.85em;
+	line-height: 1.8;
+	margin: 1.5em 0 0;
+	padding: 0.25em 0 0.25em 1em;
+}
+
+body.production-line-page .production-gallery-grid {
+	display: grid;
+	gap: 1em;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body.production-line-page .production-gallery-item {
+	background: var(--line-surface-raised);
+	border: 1px solid rgba(100, 133, 139, 0.32);
+	margin: 0;
+	overflow: hidden;
+}
+
+body.production-line-page .production-gallery-item a {
+	display: block;
+	overflow: hidden;
+}
+
+body.production-line-page .production-gallery-item img {
+	aspect-ratio: 16 / 10;
+	display: block;
+	object-fit: cover;
+	transition: transform 0.35s ease, filter 0.35s ease;
+	width: 100%;
+}
+
+body.production-line-page .production-gallery-item a:hover img,
+body.production-line-page .production-gallery-item a:focus-visible img {
+	filter: brightness(1.08);
+	transform: scale(1.035);
+}
+
+body.production-line-page .production-gallery-item figcaption {
+	border-top: 1px solid rgba(100, 133, 139, 0.24);
+	color: var(--line-muted);
+	font-size: 0.74em;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.6;
+	min-height: 3.8em;
+	padding: 0.8em 0.9em;
+}
+
+body.production-line-page .technology-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body.production-line-page .technology-card {
+	min-height: 12em;
+	padding: 1.4em;
+}
+
+body.production-line-page .technology-index {
+	margin-bottom: 1.2em;
+}
+
+body.production-line-page .technology-card h3 {
+	font-size: 0.79em;
+}
+
+body.production-line-page .technology-card p {
+	font-size: 0.82em;
+}
+
+body.production-line-page .source-branch-grid {
+	display: grid;
+	gap: 1em;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.production-line-page .source-branch-card {
+	display: flex;
+	flex-direction: column;
+	padding: 1.6em;
+	position: relative;
+	scroll-margin-top: 5em;
+}
+
+body.production-line-page .source-card-meta {
+	border-bottom: 1px solid rgba(100, 133, 139, 0.28);
+	color: var(--line-accent-bright);
+	display: flex;
+	font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+	font-size: 0.63em;
+	font-weight: 800;
+	justify-content: space-between;
+	letter-spacing: 0.13em;
+	margin-bottom: 1.2em;
+	padding-bottom: 0.8em;
+}
+
+body.production-line-page .source-branch-card h3 {
+	font-size: 1.35em;
+	letter-spacing: 0.14em;
+	margin-bottom: 0.6em;
+}
+
+body.production-line-page .source-branch-card > p {
+	flex: 1;
+	font-size: 0.88em;
+	margin-bottom: 1.5em;
+}
+
+body.production-line-page .source-download {
+	align-self: flex-start;
+	margin: 0;
+}
+
+body.production-line-page .repository-link {
+	border-bottom: 1px solid var(--line-accent);
+	color: var(--line-text);
+	display: table;
+	font-size: 0.72em;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	margin: 2em auto 0;
+	padding-bottom: 0.45em;
+	text-align: center;
+	text-decoration: none;
+}
+
+body.production-line-page .repository-link:hover,
+body.production-line-page .repository-link:focus-visible {
+	color: var(--line-accent-bright);
+}
+
+body.production-line-page .production-footer {
+	background: #090e10;
+	border-top: 1px solid var(--line-border);
+	padding: 3.5em 0 2em;
+}
+
+body.production-line-page .production-footer > .inner {
+	display: grid;
+	gap: 2em;
+	grid-template-columns: minmax(0, 1.6fr) minmax(12em, 0.7fr);
+}
+
+body.production-line-page .production-footer h2 {
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-size: 1.05em;
+	letter-spacing: 0.12em;
+	margin: 0 0 0.8em;
+}
+
+body.production-line-page .production-footer h3 {
+	color: var(--line-text);
+	font-family: Inter, "Segoe UI", Arial, sans-serif;
+	font-size: 0.77em;
+	letter-spacing: 0.12em;
+	margin: 0 0 0.8em;
+}
+
+body.production-line-page .production-footer p,
+body.production-line-page .production-footer a {
+	color: var(--line-muted);
+	font-size: 0.82em;
+	line-height: 1.8;
+}
+
+body.production-line-page .production-footer .section-kicker {
+	font-size: 0.65em;
+}
+
+body.production-line-page .production-footer ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body.production-line-page .production-footer li {
+	margin: 0.25em 0;
+	padding: 0;
+}
+
+body.production-line-page .production-footer a:hover,
+body.production-line-page .production-footer a:focus-visible {
+	color: var(--line-accent-bright);
+}
+
+body.production-line-page .production-footer-bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-top: 1.2em;
+}
+
+@media screen and (max-width: 1100px) {
+	body.production-line-page .production-gallery-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	body.production-line-page .technology-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 980px) {
+	body.production-line-page .production-feature-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	body.production-line-page #wrapper > header.production-hero .inner {
+		width: calc(100% - 5em);
+	}
+
+	body.production-line-page .station-grid-components {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	body.production-line-page .production-about-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media screen and (max-width: 736px) {
+	body.production-line-page .production-hero {
+		min-height: 30em;
+	}
+
+	body.production-line-page #wrapper > header.production-hero {
+		padding: 7em 0 4em;
+	}
+
+	body.production-line-page #wrapper > header.production-hero .inner {
+		width: calc(100% - 3em);
+	}
+
+	body.production-line-page .production-hero .inner,
+	body.production-line-page .production-section > .inner,
+	body.production-line-page .production-footer > .inner {
+		width: calc(100% - 3em);
+	}
+
+	body.production-line-page .production-section {
+		padding: 4em 0;
+	}
+
+	body.production-line-page .production-section-header h2.major {
+		font-size: 1.45em;
+	}
+
+	body.production-line-page .production-gallery-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	body.production-line-page .architecture-grid,
+	body.production-line-page .source-branch-grid {
+		grid-template-columns: 1fr;
+	}
+
+	body.production-line-page .production-footer > .inner {
+		grid-template-columns: 1fr;
+	}
+
+	body.production-line-page .production-footer-bottom {
+		grid-column: auto;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	body.production-line-page #wrapper > header.production-hero .inner {
+		width: calc(100% - 2em);
+	}
+
+	body.production-line-page .production-hero .inner,
+	body.production-line-page .production-section > .inner,
+	body.production-line-page .production-footer > .inner {
+		width: calc(100% - 2em);
+	}
+
+	body.production-line-page .production-hero h2 {
+		font-size: 2.3em;
+	}
+
+	body.production-line-page .production-hero-actions {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	body.production-line-page .production-hero-actions li,
+	body.production-line-page .production-hero-actions .button {
+		width: 100%;
+	}
+
+	body.production-line-page .production-feature-grid,
+	body.production-line-page .station-grid-components,
+	body.production-line-page .station-grid-final,
+	body.production-line-page .technology-grid {
+		grid-template-columns: 1fr;
+	}
+
+	body.production-line-page .production-fact-panel {
+		gap: 0.5em;
+		padding: 1.1em 0.75em;
+	}
+
+	body.production-line-page .fact-value {
+		font-size: 1.6em;
+	}
+
+	body.production-line-page .fact-label {
+		font-size: 0.52em;
+	}
+
+	body.production-line-page .production-gallery-grid {
+		grid-template-columns: 1fr;
+	}
+
+	body.production-line-page .approved-bin-flow {
+		gap: 0.55em;
+		grid-template-columns: 1fr;
+	}
+
+	body.production-line-page .flow-rule {
+		height: 1px;
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.production-line-page *,
+	body.production-line-page *::before,
+	body.production-line-page *::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
