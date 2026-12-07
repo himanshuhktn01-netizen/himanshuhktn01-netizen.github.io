@@ -23,17 +23,28 @@
 						<li><a href="generic.html#overview-top">GAME OVERVIEW</a></li>
 						<li><a href="#project-top">PROJECT DETAILS</a></li>
 					</ul>
-					<a class="overview-menu-toggle" href="#menu" aria-label="Open navigation menu">Menu</a>
+					<a class="overview-menu-toggle" href="#menu" aria-label="Open navigation menu" aria-controls="menu" aria-expanded="false"><span class="menu-toggle-icon" aria-hidden="true"></span><span class="menu-toggle-label">MENU</span></a>
 				</nav>
 			</header>
 
 			<nav id="menu" aria-label="Mobile navigation">
 				<div class="inner">
-					<h2>GOBLIN SLAYER</h2>
+					<div class="product-selector" data-product-selector aria-label="Product category selector">
+						<p class="product-selector-label">SELECT PRODUCT</p>
+						<div class="product-category-row">
+							<button type="button" class="product-category-arrow product-category-prev" aria-label="Previous product category"><span aria-hidden="true"></span></button>
+							<div class="product-category-track" aria-live="polite"></div>
+							<button type="button" class="product-category-arrow product-category-next" aria-label="Next product category"><span aria-hidden="true"></span></button>
+						</div>
+					</div>
 					<ul class="links">
 						<li><a href="index.html#banner">HOME</a></li>
-						<li><a href="generic.html#overview-top">GAME OVERVIEW</a></li>
-						<li><a href="#project-top">PROJECT DETAILS</a></li>
+						<li class="product-navigation" data-product-navigation></li>
+						<li><a href="index.html#one">ABOUT</a></li>
+						<li><a href="index.html#features">FEATURES</a></li>
+						<li><a href="index.html#gallery">GALLERY</a></li>
+						<li><a href="index.html#gameplay">HOW TO PLAY</a></li>
+						<li><a href="index.html#architecture">TECHNOLOGY</a></li>
 					</ul>
 					<a href="#project-top" class="close">Close</a>
 				</div>
@@ -239,5 +250,6 @@
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
+		<script src="assets/js/menu.js"></script>
 	</body>
 </html>

@@ -28,21 +28,33 @@
 								<li><a href="#features">FEATURES</a></li>
 								<li><a href="#gallery">GALLERY</a></li>
 							</ul>
-							<a class="menu-toggle" href="#menu" aria-label="Open navigation menu">Menu</a>
+							<a class="menu-toggle" href="#menu" aria-label="Open navigation menu" aria-controls="menu" aria-expanded="false"><span class="menu-toggle-icon" aria-hidden="true"></span><span class="menu-toggle-label">MENU</span></a>
 						</nav>
 					</header>
 
 				<!-- Menu -->
 					<nav id="menu">
 						<div class="inner">
-							<h2>GOBLIN SLAYER</h2>
+							<div class="product-selector" data-product-selector aria-label="Product category selector">
+								<p class="product-selector-label">SELECT PRODUCT</p>
+								<div class="product-category-row">
+									<button type="button" class="product-category-arrow product-category-prev" aria-label="Previous product category">
+										<span aria-hidden="true"></span>
+									</button>
+									<div class="product-category-track" aria-live="polite"></div>
+									<button type="button" class="product-category-arrow product-category-next" aria-label="Next product category">
+										<span aria-hidden="true"></span>
+									</button>
+								</div>
+							</div>
 							<ul class="links">
 								<li><a href="#banner">HOME</a></li>
-								<li><a href="#gameplay">GAMEPLAY</a></li>
+								<li class="product-navigation" data-product-navigation></li>
+								<li><a href="#one">ABOUT</a></li>
 								<li><a href="#features">FEATURES</a></li>
 								<li><a href="#gallery">GALLERY</a></li>
-								<li><a href="generic.html#overview-top">GAME OVERVIEW</a></li>
-								<li><a href="elements.html#project-top">PROJECT DETAILS</a></li>
+								<li><a href="#gameplay">HOW TO PLAY</a></li>
+								<li><a href="#architecture">TECHNOLOGY</a></li>
 							</ul>
 							<a href="#banner" class="close">Close</a>
 						</div>
@@ -172,6 +184,60 @@
 							</section>
 
 						<!-- How to play -->
+							<section id="game-versions" class="wrapper game-versions-section">
+								<div class="inner">
+									<header class="game-versions-header">
+										<p class="section-kicker">SOURCE VERSIONS</p>
+										<h2 class="major">GOBLIN SLAYER VERSION ARCHIVE</h2>
+										<p>Each archived release is a Python/Pygame source variant. The verified browser-playable deployment is listed separately as MAIN.</p>
+									</header>
+									<div class="game-version-grid" aria-label="Goblin Slayer versions">
+										<article id="version-1" class="game-version-card">
+											<div class="game-version-meta">
+												<span>PYTHON / PYGAME</span>
+												<span>VERSION 1</span>
+											</div>
+											<h3>VERSION 1</h3>
+											<p>This variant uses a white menu background and doubles the configured Goblin and Boss movement speeds.</p>
+											<dl class="version-change-list">
+												<div><dt>Goblin speed</dt><dd><code>g_spd * 2</code></dd></div>
+												<div><dt>Boss speed</dt><dd><code>b_spd * 2</code></dd></div>
+												<div><dt>Screen background</dt><dd><code>(255, 255, 255)</code></dd></div>
+											</dl>
+											<a class="button version-download" href="downloads/EXPERIMENTGAME-v-1.zip" download>DOWNLOAD SOURCE CODE</a>
+										</article>
+										<article id="version-2" class="game-version-card">
+											<div class="game-version-meta">
+												<span>PYTHON / PYGAME</span>
+												<span>VERSION 2</span>
+											</div>
+											<h3>VERSION 2</h3>
+											<p>This variant restores normal Goblin and Boss speed values and changes the menu screen to blue.</p>
+											<dl class="version-change-list">
+												<div><dt>Goblin speed</dt><dd>No <code>* 2</code> multiplier</dd></div>
+												<div><dt>Boss speed</dt><dd>No <code>* 2</code> multiplier</dd></div>
+												<div><dt>Screen background</dt><dd><code>(0, 0, 255)</code></dd></div>
+											</dl>
+											<a class="button version-download" href="downloads/EXPERIMENTGAME-v-2.zip" download>DOWNLOAD SOURCE CODE</a>
+										</article>
+										<article id="version-3" class="game-version-card">
+											<div class="game-version-meta">
+												<span>PYTHON / PYGAME</span>
+												<span>VERSION 3</span>
+											</div>
+											<h3>VERSION 3</h3>
+											<p>This variant keeps the normal enemy speeds, restores the white menu background and updates the menu title for 2026.</p>
+											<dl class="version-change-list">
+												<div><dt>Screen background</dt><dd><code>(255, 255, 255)</code></dd></div>
+												<div><dt>Menu title</dt><dd><code>Welcome to Goblin Slayer!-2026</code></dd></div>
+												<div><dt>Enemy speed</dt><dd>No <code>* 2</code> multiplier</dd></div>
+											</dl>
+											<a class="button version-download" href="downloads/EXPERIMENTGAME-v-3.zip" download>DOWNLOAD SOURCE CODE</a>
+										</article>
+									</div>
+								</div>
+							</section>
+
 							<section id="four" class="wrapper how-to-play-section">
 								<div class="inner">
 									<header id="gameplay" class="controls-header">
@@ -313,6 +379,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script src="assets/js/menu.js"></script>
 
 	</body>
 </html>

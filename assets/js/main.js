@@ -111,6 +111,9 @@
 
 					var href = $(this).attr('href');
 
+					if ($(this).attr('target') === '_blank')
+						return;
+
 					event.preventDefault();
 					event.stopPropagation();
 
@@ -125,15 +128,6 @@
 				});
 
 		$body
-			.on('click', 'a[href="#menu"]', function(event) {
-
-				event.stopPropagation();
-				event.preventDefault();
-
-				// Toggle.
-					$menu._toggle();
-
-			})
 			.on('keydown', function(event) {
 
 				// Hide on escape.

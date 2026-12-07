@@ -6138,7 +6138,6 @@ input, select, textarea {
 		}
 
 		@media screen and (max-width: 480px) {
-
 			body.game-overview.project-details-page .technology-grid {
 				grid-template-columns: 1fr;
 			}
@@ -6197,3 +6196,716 @@ input, select, textarea {
 			outline: 2px solid #ff6572;
 			outline-offset: 3px;
 		}
+
+		/* Goblin Slayer game hub navigation */
+		:root {
+			--menu-bg: #171316;
+			--menu-backdrop: rgba(5, 6, 8, 0.88);
+			--menu-panel-border: rgba(196, 35, 51, 0.45);
+			--menu-text: #f2f0f1;
+			--menu-muted-text: #c9c4c6;
+			--menu-accent: #c42333;
+			--menu-accent-bright: #e34755;
+			--menu-accent-hover: rgba(196, 35, 51, 0.16);
+			--menu-divider: rgba(255, 255, 255, 0.11);
+			--menu-submenu-bg: rgba(10, 10, 12, 0.42);
+		}
+
+		body #header nav .menu-toggle,
+		body #header nav .overview-menu-toggle {
+			align-items: center;
+			background: var(--menu-bg);
+			border: 1px solid var(--menu-panel-border);
+			border-radius: 3px;
+			box-shadow: none;
+			display: inline-flex;
+			gap: 0.65em;
+			letter-spacing: 0.12em;
+			padding: 0 0.9em;
+			text-indent: 0;
+			width: auto;
+			display: inline-flex !important;
+		}
+
+		body #header nav .menu-toggle:before,
+		body #header nav .overview-menu-toggle:before {
+			content: none;
+			display: none;
+		}
+
+		body #header nav .menu-toggle:hover,
+		body #header nav .overview-menu-toggle:hover,
+		body #header nav .menu-toggle:active,
+		body #header nav .overview-menu-toggle:active {
+			background: #20171a;
+			border-color: var(--menu-accent-bright);
+		}
+
+		.menu-toggle-icon {
+			display: inline-block;
+			height: 12px;
+			position: relative;
+			width: 18px;
+		}
+
+		.menu-toggle-icon:before,
+		.menu-toggle-icon:after {
+			background: var(--menu-accent-bright);
+			content: "";
+			height: 2px;
+			left: 0;
+			position: absolute;
+			transition: transform 0.25s ease, top 0.25s ease, width 0.25s ease;
+			width: 18px;
+		}
+
+		.menu-toggle-icon:before {
+			box-shadow: 0 5px 0 var(--menu-accent-bright);
+			top: 1px;
+		}
+
+		.menu-toggle-icon:after {
+			top: 11px;
+		}
+
+		body.is-menu-visible #header nav .menu-toggle-icon:before,
+		body.is-menu-visible #header nav .overview-menu-toggle .menu-toggle-icon:before {
+			box-shadow: none;
+			top: 5px;
+			transform: rotate(45deg);
+		}
+
+		body.is-menu-visible #header nav .menu-toggle-icon:after,
+		body.is-menu-visible #header nav .overview-menu-toggle .menu-toggle-icon:after {
+			top: 5px;
+			transform: rotate(-45deg);
+		}
+
+		body.is-menu-visible #menu {
+			align-items: stretch;
+			justify-content: flex-end;
+		}
+
+		body.is-menu-visible #menu .inner,
+		#menu .inner {
+			border-radius: 0;
+			height: 100%;
+			max-height: 100%;
+			max-width: 26rem;
+			opacity: 1;
+			overflow-y: auto;
+			padding: 3.25em 2em 2em;
+			position: relative;
+			text-align: left;
+			transform: translateX(100%);
+			transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+			width: min(26rem, 92vw);
+		}
+
+		body.is-menu-visible #menu .inner {
+			transform: translateX(0);
+		}
+
+		#menu {
+			background: var(--menu-backdrop);
+		}
+
+		#menu .inner {
+			background: var(--menu-bg);
+			border-left: 1px solid var(--menu-panel-border);
+			box-shadow: -1.5em 0 3em rgba(0, 0, 0, 0.38);
+		}
+
+		#menu h2 {
+			border-bottom-color: var(--menu-panel-border);
+			color: var(--menu-text);
+			font-size: 1em;
+			letter-spacing: 0.12em;
+			margin: 0 0 1.25em;
+			padding: 0 2.75em 1.15em 0;
+		}
+
+		#menu .links {
+			margin: 0;
+		}
+
+		#menu .links > li {
+			border-bottom: 1px solid var(--menu-divider);
+		}
+
+		#menu .links > li > a,
+		#menu .game-menu-parent {
+			background: transparent;
+			border: 0;
+			border-radius: 0;
+			color: var(--menu-text);
+			display: flex;
+			font-family: Raleway, Helvetica, sans-serif;
+			font-size: 0.78em;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			line-height: 1.5;
+			min-height: 3.6em;
+			padding: 1.05em 0.8em;
+			text-align: left;
+			text-transform: uppercase;
+			width: 100%;
+		}
+
+		#menu .links > li > a {
+			align-items: center;
+		}
+
+		#menu .links > li > a:hover,
+		#menu .links > li > a:focus-visible,
+		#menu .game-menu-parent:hover,
+		#menu .game-menu-parent:focus-visible,
+		#menu .game-menu-parent[aria-expanded="true"] {
+			background: var(--menu-accent-hover);
+			color: #fff;
+		}
+
+		#menu .game-menu-parent {
+			align-items: center;
+			justify-content: space-between;
+			cursor: pointer;
+		}
+
+		.game-menu-chevron {
+			border-bottom: 2px solid var(--menu-accent-bright);
+			border-right: 2px solid var(--menu-accent-bright);
+			height: 0.55em;
+			margin-right: 0.25em;
+			transform: rotate(45deg);
+			transition: transform 0.25s ease;
+			width: 0.55em;
+		}
+
+		.game-menu-parent[aria-expanded="true"] .game-menu-chevron {
+			transform: rotate(225deg);
+		}
+
+		#menu .game-submenu {
+			background: var(--menu-submenu-bg);
+			border-left: 2px solid var(--menu-accent);
+			list-style: none;
+			margin: 0 0 0.55em 0.8em;
+			max-height: 0;
+			overflow: hidden;
+			padding: 0;
+			transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+			opacity: 0;
+		}
+
+		#menu .game-submenu.is-open {
+			max-height: 15em;
+			opacity: 1;
+		}
+
+		#menu .game-submenu li {
+			border-top: 1px solid rgba(255, 255, 255, 0.055);
+		}
+
+		#menu .game-submenu li:first-child {
+			border-top: 0;
+		}
+
+		#menu .game-submenu li a {
+			align-items: center;
+			color: var(--menu-muted-text);
+			display: flex;
+			font-family: Raleway, Helvetica, sans-serif;
+			font-size: 0.72em;
+			font-weight: 700;
+			letter-spacing: 0.13em;
+			min-height: 3.35em;
+			padding: 0.75em 1.25em 0.75em 1.55em;
+			position: relative;
+			text-decoration: none;
+		}
+
+		#menu .game-submenu li a:before {
+			background: var(--menu-accent);
+			content: "";
+			height: 4px;
+			left: 0.55em;
+			position: absolute;
+			width: 4px;
+		}
+
+		#menu .game-submenu li a:hover,
+		#menu .game-submenu li a:focus-visible {
+			background: var(--menu-accent-hover);
+			color: #fff;
+		}
+
+		#menu .close {
+			background: transparent;
+			border: 0;
+			color: var(--menu-muted-text);
+			font-size: 0;
+			height: 3.25em;
+			right: 0.75em;
+			top: 0.75em;
+			width: 3.25em;
+		}
+
+		#menu .close:before,
+		#menu .close:after {
+			background: var(--menu-muted-text);
+			content: "";
+			height: 1.5px;
+			left: 0.8em;
+			position: absolute;
+			top: 1.55em;
+			width: 1.55em;
+		}
+
+		#menu .close:before {
+			transform: rotate(45deg);
+		}
+
+		#menu .close:after {
+			transform: rotate(-45deg);
+		}
+
+		#menu .close:hover:before,
+		#menu .close:hover:after {
+			background: var(--menu-accent-bright);
+		}
+
+		body.homepage .game-versions-section {
+			background:
+				radial-gradient(ellipse at 86% 12%, rgba(128, 17, 31, 0.12), transparent 38%),
+				linear-gradient(135deg, #111215 0%, #171316 100%);
+			border-bottom: 1px solid rgba(196, 35, 51, 0.22);
+			border-top: 1px solid rgba(196, 35, 51, 0.22);
+			padding: 5em 0;
+		}
+
+		body.homepage .game-versions-header {
+			margin: 0 auto 2.25em;
+			max-width: 58em;
+			text-align: center;
+		}
+
+		body.homepage .game-version-grid {
+			display: grid;
+			gap: 1.25em;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		body.homepage .game-version-card {
+			background: linear-gradient(145deg, rgba(31, 28, 31, 0.98), rgba(14, 15, 18, 0.98));
+			border: 1px solid rgba(196, 35, 51, 0.28);
+			border-top: 3px solid var(--menu-accent);
+			padding: 1.6em;
+			scroll-margin-top: 5em;
+		}
+
+		body.homepage .game-version-card:target {
+			border-color: var(--menu-accent-bright);
+			box-shadow: 0 0 2em rgba(165, 31, 48, 0.22);
+		}
+
+		body.homepage .game-version-meta {
+			align-items: center;
+			border-bottom: 1px solid var(--menu-divider);
+			color: var(--menu-muted-text);
+			display: flex;
+			font-size: 0.68em;
+			font-weight: 700;
+			justify-content: space-between;
+			letter-spacing: 0.11em;
+			margin-bottom: 1.2em;
+			padding-bottom: 0.8em;
+		}
+
+		body.homepage .game-version-card h3 {
+			color: var(--menu-text);
+			font-size: 1.15em;
+			letter-spacing: 0.12em;
+		}
+
+		body.homepage .game-version-card > p {
+			color: var(--menu-muted-text);
+			min-height: 5.2em;
+		}
+
+		.version-change-list {
+			list-style: none;
+			margin: 1.25em 0;
+			padding: 0;
+		}
+
+		.version-change-list div {
+			border-top: 1px solid rgba(255, 255, 255, 0.07);
+			display: grid;
+			gap: 0.5em;
+			grid-template-columns: 38% 62%;
+			padding: 0.7em 0;
+		}
+
+		.version-change-list dt {
+			color: var(--menu-muted-text);
+			font-size: 0.75em;
+			font-weight: 700;
+		}
+
+		.version-change-list dd {
+			color: #f0c4c9;
+			font-size: 0.75em;
+			margin: 0;
+		}
+
+		.version-change-list code {
+			background: none;
+			border: 0;
+			color: #f0c4c9;
+			font-family: Consolas, "Liberation Mono", monospace;
+			padding: 0;
+		}
+
+		body.homepage .game-version-card .version-download {
+			background: rgba(165, 31, 48, 0.14);
+			border: 1px solid rgba(227, 71, 85, 0.58);
+			border-radius: 3px;
+			box-shadow: none;
+			display: block;
+			font-size: 0.68em;
+			margin-top: 1.35em;
+		}
+
+		body.homepage .game-version-card .version-download:hover,
+		body.homepage .game-version-card .version-download:focus-visible {
+			background: var(--menu-accent);
+			border-color: var(--menu-accent-bright);
+		}
+
+		@media screen and (max-width: 980px) {
+			body.homepage .game-version-grid {
+				grid-template-columns: 1fr;
+			}
+
+			body.homepage .game-version-card > p {
+				min-height: 0;
+			}
+		}
+
+		@media screen and (max-width: 736px) {
+			body #header nav .menu-toggle,
+			body #header nav .overview-menu-toggle {
+				border-radius: 0;
+				height: 2.75em;
+				padding: 0 0.75em;
+			}
+
+			.menu-toggle-label {
+				font-size: 0.78em;
+			}
+
+			#menu .inner {
+				max-width: 100%;
+				width: 88vw;
+			}
+
+			body.homepage .game-versions-section {
+				padding: 3.5em 0;
+			}
+		}
+
+		@media screen and (max-width: 480px) {
+			.menu-toggle-label {
+				display: none;
+			}
+
+			body #header nav .menu-toggle,
+			body #header nav .overview-menu-toggle {
+				justify-content: center;
+				width: 3.25em;
+			}
+
+			#menu .inner {
+				padding-left: 1.25em;
+				padding-right: 1.25em;
+				width: 92vw;
+			}
+		}
+
+	/* Top navigation: keep primary links and MENU in one aligned row */
+	body.homepage #header nav,
+	body.game-overview #header nav {
+		align-items: center;
+		display: flex;
+		flex-direction: row;
+		gap: 0.55em;
+		height: 3.5em;
+		line-height: 3.5em;
+		right: 1.25em;
+		top: 0;
+	}
+
+	body.homepage #header nav .primary-links,
+	body.game-overview #header nav .overview-primary-links {
+		align-items: center;
+	}
+
+	body.homepage #header nav .menu-toggle,
+	body.game-overview #header nav .overview-menu-toggle {
+		align-self: center;
+		display: inline-flex !important;
+		flex: 0 0 auto;
+		height: 2.45em;
+		line-height: 2.45em;
+		margin: 0;
+		position: relative;
+		z-index: 10002;
+	}
+
+	@media screen and (max-width: 900px) {
+		body.homepage #header nav,
+		body.game-overview #header nav {
+			height: 3.5em;
+			line-height: 3.5em;
+		}
+
+		body.homepage #header nav .primary-links,
+		body.game-overview #header nav .overview-primary-links {
+			display: none;
+		}
+	}
+
+	@media screen and (max-width: 736px) {
+		body.homepage #header,
+		body.game-overview #header {
+			height: 2.75em;
+			line-height: 2.75em;
+		}
+
+		body.homepage #header h1,
+		body.game-overview #header h1 {
+			align-items: center;
+			display: flex;
+			height: 2.75em;
+			line-height: 2.75em;
+		}
+
+		body.homepage #header nav,
+		body.game-overview #header nav {
+			height: 2.75em;
+			line-height: 2.75em;
+			right: 0.75em;
+			top: 0;
+		}
+
+		body.homepage #header nav .menu-toggle,
+		body.game-overview #header nav .overview-menu-toggle {
+			height: 2.75em;
+			line-height: 2.75em;
+		}
+	}
+
+	@media screen and (max-width: 480px) {
+		body.homepage #header h1,
+		body.game-overview #header h1 {
+			max-width: calc(100% - 5em);
+		}
+
+		body.homepage #header nav,
+		body.game-overview #header nav {
+			right: 0.5em;
+		}
+	}
+
+	/* Reusable product category selector */
+	#menu .product-selector {
+		border-bottom: 1px solid var(--menu-panel-border);
+		margin: 0 0 0.35em;
+		padding: 0 0 1.25em;
+	}
+
+	#menu .product-selector-label {
+		color: var(--menu-muted-text);
+		font-size: 0.62em;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		margin: 0 0 0.7em;
+		text-transform: uppercase;
+	}
+
+	#menu .product-category-row {
+		align-items: center;
+		display: grid;
+		gap: 0.55em;
+		grid-template-columns: 2.25em minmax(0, 1fr) 2.25em;
+	}
+
+	#menu .product-category-arrow {
+		align-items: center;
+		background: rgba(255, 255, 255, 0.035);
+		border: 1px solid var(--menu-divider);
+		border-radius: 2px;
+		color: var(--menu-text);
+		display: flex;
+		height: 2.25em;
+		justify-content: center;
+		padding: 0;
+		width: 2.25em;
+	}
+
+	#menu .product-category-arrow:hover,
+	#menu .product-category-arrow:focus-visible {
+		border-color: var(--menu-accent-bright);
+	}
+
+	#menu .product-category-arrow:disabled {
+		cursor: default;
+		opacity: 0.38;
+	}
+
+	#menu .product-category-arrow span {
+		border-bottom: 2px solid var(--menu-accent-bright);
+		border-right: 2px solid var(--menu-accent-bright);
+		display: block;
+		height: 0.48em;
+		transform: rotate(135deg);
+		width: 0.48em;
+	}
+
+	#menu .product-category-next span {
+		transform: rotate(-45deg);
+	}
+
+	#menu .product-category-track {
+		display: flex;
+		justify-content: center;
+		min-width: 0;
+		overflow: hidden;
+		transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	#menu .product-category-track.is-sliding {
+		opacity: 0.35;
+		transform: translateX(0.35em);
+	}
+
+	#menu .product-category-option {
+		background: var(--menu-accent-hover);
+		border: 1px solid var(--menu-panel-border);
+		border-radius: 2px;
+		color: var(--menu-text);
+		font-family: Raleway, Helvetica, sans-serif;
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		min-height: 2.25em;
+		padding: 0.55em 1em;
+		text-align: center;
+		text-transform: uppercase;
+		width: 100%;
+	}
+
+	#menu .product-category-option.is-selected {
+		background: var(--menu-accent);
+		border-color: var(--menu-accent-bright);
+		box-shadow: 0 0 1.1em rgba(165, 31, 48, 0.24);
+		color: #fff;
+	}
+
+	#menu .links > li.product-navigation {
+		border-bottom: 1px solid var(--menu-divider);
+	}
+
+	#menu .menu-product-parent {
+		align-items: center;
+		background: transparent;
+		border: 0;
+		color: var(--menu-text);
+		cursor: pointer;
+		display: flex;
+		font-family: Raleway, Helvetica, sans-serif;
+		font-size: 0.78em;
+		font-weight: 700;
+		justify-content: space-between;
+		letter-spacing: 0.1em;
+		min-height: 3.6em;
+		padding: 1.05em 0.8em;
+		text-align: left;
+		text-transform: uppercase;
+		width: 100%;
+	}
+
+	#menu .menu-product-parent:hover,
+	#menu .menu-product-parent:focus-visible,
+	#menu .menu-product-parent[aria-expanded="true"] {
+		background: var(--menu-accent-hover);
+		color: #fff;
+	}
+
+	#menu .menu-product-chevron {
+		border-bottom: 2px solid var(--menu-accent-bright);
+		border-right: 2px solid var(--menu-accent-bright);
+		height: 0.55em;
+		margin-right: 0.25em;
+		transform: rotate(45deg);
+		transition: transform 0.25s ease;
+		width: 0.55em;
+	}
+
+	#menu .menu-product-item.is-open .menu-product-chevron {
+		transform: rotate(225deg);
+	}
+
+	#menu .menu-product-versions {
+		background: var(--menu-submenu-bg);
+		border-left: 2px solid var(--menu-accent);
+		list-style: none;
+		margin: 0 0 0.55em 0.8em;
+		max-height: 0;
+		opacity: 0;
+		overflow: hidden;
+		padding: 0;
+		transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+	}
+
+	#menu .menu-product-item.is-open .menu-product-versions {
+		max-height: 15em;
+		opacity: 1;
+	}
+
+	#menu .menu-product-versions li {
+		border-top: 1px solid rgba(255, 255, 255, 0.055);
+	}
+
+	#menu .menu-product-versions li:first-child {
+		border-top: 0;
+	}
+
+	#menu .menu-product-versions a {
+		align-items: center;
+		color: var(--menu-muted-text);
+		display: flex;
+		font-family: Raleway, Helvetica, sans-serif;
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+		min-height: 3.35em;
+		padding: 0.75em 1.25em 0.75em 1.55em;
+		position: relative;
+		text-decoration: none;
+	}
+
+	#menu .menu-product-versions a:before {
+		background: var(--menu-accent);
+		content: "";
+		height: 4px;
+		left: 0.55em;
+		position: absolute;
+		width: 4px;
+	}
+
+	#menu .menu-product-versions a:hover,
+	#menu .menu-product-versions a:focus-visible {
+		background: var(--menu-accent-hover);
+		color: #fff;
+	}
